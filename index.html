@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniVerse BD - Premium Anime Streaming Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#2e1065',
+                        },
+                        dark: {
+                            900: '#0a0a0f',
+                            800: '#12121a',
+                            700: '#1a1a2e',
+                            600: '#252542',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #2e1065 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.4);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .play-button {
+            background: rgba(124, 58, 237, 0.9);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.1);
+            background: rgba(124, 58, 237, 1);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30">
+                        <i class="fas fa-play text-white text-lg"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight">
+                        Ani<span class="text-brand-400">Verse</span> <span class="text-xs bg-brand-600 px-2 py-0.5 rounded-full text-white font-semibold">BD</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-white transition-colors font-medium">Home</a>
+                    <a href="#trending" class="nav-link text-gray-300 hover:text-white transition-colors font-medium">Trending</a>
+                    <a href="#ongoing" class="nav-link text-gray-300 hover:text-white transition-colors font-medium">Ongoing</a>
+                    <a href="#genres" class="nav-link text-gray-300 hover:text-white transition-colors font-medium">Genres</a>
+                    <a href="#blog" class="nav-link text-gray-300 hover:text-white transition-colors font-medium">News</a>
+                </div>
+
+                <!-- Search & Auth -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search anime..." 
+                            class="bg-dark-700/50 border border-white/10 rounded-full px-5 py-2.5 pl-12 w-64 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all text-sm placeholder-gray-400">
+                        <i class="fas fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                    </div>
+                    
+                    <button onclick="toggleLoginModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-brand-600/25">
+                        Sign In
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-300 hover:text-white" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dark-800 border-t border-white/5">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <input type="text" placeholder="Search anime..." class="w-full bg-dark-700 border border-white/10 rounded-lg px-4 py-3 mb-4 text-sm">
+                <a href="#home" class="block px-4 py-3 text-gray-300 hover:bg-white/5 rounded-lg">Home</a>
+                <a href="#trending" class="block px-4 py-3 text-gray-300 hover:bg-white/5 rounded-lg">Trending</a>
+                <a href="#ongoing" class="block px-4 py-3 text-gray-300 hover:bg-white/5 rounded-lg">Ongoing</a>
+                <button onclick="toggleLoginModal()" class="w-full mt-4 bg-brand-600 text-white px-4 py-3 rounded-lg font-medium">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%239C92AC%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <!-- Animated Gradient Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600/30 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="space-y-8 animate-fade-in">
+                    <div class="inline-flex items-center space-x-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-400 animate-pulse"></span>
+                        <span class="text-brand-300 text-sm font-medium">New Episode Available</span>
+                    </div>
+                    
+                    <h1 class="font-display font-bold text-5xl lg:text-7xl leading-tight">
+                        Watch Anime <br>
+                        <span class="text-gradient">Without Limits</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 max-w-lg leading-relaxed">
+                        Stream your favorite anime series with Bangla subtitles. 
+                        Curated content from legal sources, optimized for Bangladeshi anime fans.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('trending')" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-xl shadow-brand-600/30 flex items-center space-x-2">
+                            <i class="fas fa-play"></i>
+                            <span>Start Watching</span>
+                        </button>
+                        <button onclick="scrollToSection('beginners')" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all backdrop-blur-sm flex items-center space-x-2">
+                            <i class="fas fa-book-open"></i>
+                            <span>New to Anime?</span>
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="flex space-x-8 pt-4">
+                        <div>
+                            <div class="text-3xl font-bold text-white">5000+</div>
+                            <div class="text-gray-500 text-sm">Anime Series</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-white">100K+</div>
+                            <div class="text-gray-500 text-sm">Active Users</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-white">BD Sub</div>
+                            <div class="text-gray-500 text-sm">Available</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image/Slider -->
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <div class="relative w-full max-w-md aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-brand-900/50 group cursor-pointer" onclick="openAnimeDetail('demon-slayer')">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&h=1200&fit=crop" alt="Featured Anime" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-90"></div>
+                        
+                        <!-- Featured Badge -->
+                        <div class="absolute top-4 left-4 bg-brand-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">
+                            Featured
+                        </div>
+                        
+                        <!-- Content Overlay -->
+                        <div class="absolute bottom-0 left-0 right-0 p-8">
+                            <h3 class="font-display font-bold text-3xl mb-2">Demon Slayer</h3>
+                            <p class="text-gray-300 mb-4 line-clamp-2">Tanjiro Kamado joins the Demon Slayer Corps to turn his sister Nezuko back into a human and battle the demons terrorizing humanity.</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-400">
+                                <span class="flex items-center"><i class="fas fa-star text-yellow-500 mr-1"></i> 4.9</span>
+                                <span class="flex items-center"><i class="fas fa-calendar mr-1"></i> 2024</span>
+                                <span class="bg-white/10 px-2 py-1 rounded text-xs">Action</span>
+                            </div>
+                        </div>
+
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="play-button w-20 h-20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-play text-2xl text-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Cards -->
+                    <div class="absolute -right-4 top-20 glass-effect p-4 rounded-xl animate-float hidden lg:block max-w-[200px]">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                                <i class="fas fa-fire text-white"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold">Trending #1</div>
+                                <div class="text-xs text-gray-400">Jujutsu Kaisen</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-gray-400 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Genre Filter -->
+    <section id="genres" class="py-8 bg-dark-800/50 border-y border-white/5 sticky top-20 z-40 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center space-x-4 overflow-x-auto scrollbar-hide pb-2">
+                <button class="genre-btn active whitespace-nowrap px-6 py-2 rounded-full bg-brand-600 text-white text-sm font-medium transition-all" data-genre="all">All</button>
+                <button class="genre-btn whitespace-nowrap px-6 py-2 rounded-full bg-dark-700 text-gray-400 hover:text-white hover:bg-dark-600 text-sm font-medium transition-all" data-genre="action">Action</button>
+                <button class="genre-btn whitespace-nowrap px-6 py-2 rounded-full bg-dark-700 text-gray-400 hover:text-white hover:bg-dark-600 text-sm font-medium transition-all" data-genre="romance">Romance</button>
+                <button class="genre-btn whitespace-nowrap px-6 py-2 rounded-full bg-dark-700 text-gray-400 hover:text-white hover:bg-dark-600 text-sm font-medium transition-all" data-genre="isekai">Isekai</button>
+                <button class="genre-btn whitespace-nowrap px-6 py-2 rounded-full bg-dark-700 text-gray-400 hover:text-white hover:bg-dark-600 text-sm font-medium transition-all" data-genre="comedy">Comedy</button>
+                <button class="genre-btn whitespace-nowrap px-6 py-2 rounded-full bg-dark-700 text-gray-400 hover:text-white hover:bg-dark-600 text-sm font-medium transition-all" data-genre="drama">Drama</button>
+                <button class="genre-btn whitespace-nowrap px-6 py-2 rounded-full bg-dark-700 text-gray-400 hover:text-white hover:bg-dark-600 text-sm font-medium transition-all" data-genre="scifi">Sci-Fi</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section id="trending" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display font-bold text-4xl mb-2">Trending Now</h2>
+                    <p class="text-gray-400">Most popular anime this week</p>
+                </div>
+                <button class="text-brand-400 hover:text-brand-300 font-medium flex items-center space-x-1 group">
+                    <span>View All</span>
+                    <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" id="trendingGrid">
+                <!-- Anime Cards -->
+                <div class="anime-card group cursor-pointer" data-genre="action" onclick="openAnimeDetail('jujutsu-kaisen')">
+                    <div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=400&h=600&fit=crop" alt="Jujutsu Kaisen" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-2 right-2 bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded">9.8</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-lg font-medium text-sm">
+                                <i class="fas fa-play mr-2"></i>Watch Now
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg truncate group-hover:text-brand-400 transition-colors">Jujutsu Kaisen</h3>
+                    <p class="text-gray-500 text-sm">Action, Supernatural</p>
+                </div>
+
+                <div class="anime-card group cursor-pointer" data-genre="romance" onclick="openAnimeDetail('your-name')">
+                    <div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=400&h=600&fit=crop" alt="Your Name" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-2 right-2 bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded">9.5</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-lg font-medium text-sm">
+                                <i class="fas fa-play mr-2"></i>Watch Now
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg truncate group-hover:text-brand-400 transition-colors">Your Name</h3>
+                    <p class="text-gray-500 text-sm">Romance, Drama</p>
+                </div>
+
+                <div class="anime-card group cursor-pointer" data-genre="isekai" onclick="openAnimeDetail('rezero')">
+                    <div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1607604276583-eef5a0b81fbb?w=400&h=600&fit=crop" alt="Re:Zero" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-2 right-2 bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded">9.2</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-lg font-medium text-sm">
+                                <i class="fas fa-play mr-2"></i>Watch Now
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg truncate group-hover:text-brand-400 transition-colors">Re:Zero</h3>
+                    <p class="text-gray-500 text-sm">Isekai, Fantasy</p>
+                </div>
+
+                <div class="anime-card group cursor-pointer" data-genre="action" onclick="openAnimeDetail('attack-on-titan')">
+                    <div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400&h=600&fit=crop" alt="Attack on Titan" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-2 right-2 bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded">9.7</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-lg font-medium text-sm">
+                                <i class="fas fa-play mr-2"></i>Watch Now
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg truncate group-hover:text-brand-400 transition-colors">Attack on Titan</h3>
+                    <p class="text-gray-500 text-sm">Action, Drama</p>
+                </div>
+
+                <div class="anime-card group cursor-pointer" data-genre="comedy" onclick="openAnimeDetail('spy-family')">
+                    <div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1613376023733-0a73315d9b06?w=400&h=600&fit=crop" alt="Spy x Family" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-2 right-2 bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded">9.0</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-lg font-medium text-sm">
+                                <i class="fas fa-play mr-2"></i>Watch Now
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg truncate group-hover:text-brand-400 transition-colors">Spy x Family</h3>
+                    <p class="text-gray-500 text-sm">Comedy, Action</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ongoing Section -->
+    <section id="ongoing" class="py-20 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display font-bold text-4xl mb-2">Ongoing Series</h2>
+                    <p class="text-gray-400">Latest episodes updated weekly</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button class="p-2 rounded-full bg-dark-700 hover:bg-dark-600 transition-colors" onclick="scrollOngoing('left')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="p-2 rounded-full bg-dark-700 hover:bg-dark-600 transition-colors" onclick="scrollOngoing('right')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex space-x-6 overflow-x-auto scrollbar-hide pb-4" id="ongoingScroll">
+                <!-- Ongoing Cards -->
+                <div class="flex-none w-80 group cursor-pointer" onclick="openAnimeDetail('one-piece')">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1560972550-aba3456b5564?w=640&h=360&fit=crop" alt="One Piece" class="w-full h-full object-cover">
+                        <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded animate-pulse">LIVE</div>
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Ep 1095</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-16 h-16 rounded-full bg-brand-600 flex items-center justify-center">
+                                <i class="fas fa-play text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg">One Piece</h3>
+                    <p class="text-gray-500 text-sm">New episode every Sunday</p>
+                </div>
+
+                <div class="flex-none w-80 group cursor-pointer" onclick="openAnimeDetail('demon-slayer-s4')">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=640&h=360&fit=crop" alt="Demon Slayer S4" class="w-full h-full object-cover">
+                        <div class="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">NEW</div>
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Ep 8</div>
+                    </div>
+                    <h3 class="font-semibold text-lg">Demon Slayer: Hashira Training</h3>
+                    <p class="text-gray-500 text-sm">Updated 2 hours ago</p>
+                </div>
+
+                <div class="flex-none w-80 group cursor-pointer" onclick="openAnimeDetail('solo-leveling')">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1607604276583-eef5a0b81fbb?w=640&h=360&fit=crop" alt="Solo Leveling" class="w-full h-full object-cover">
+                        <div class="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">NEW</div>
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Ep 12</div>
+                    </div>
+                    <h3 class="font-semibold text-lg">Solo Leveling</h3>
+                    <p class="text-gray-500 text-sm">Updated yesterday</p>
+                </div>
+
+                <div class="flex-none w-80 group cursor-pointer" onclick="openAnimeDetail('kaiju-no8')">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-3 card-hover">
+                        <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=640&h=360&fit=crop" alt="Kaiju No.8" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Ep 5</div>
+                    </div>
+                    <h3 class="font-semibold text-lg">Kaiju No.8</h3>
+                    <p class="text-gray-500 text-sm">Updated 3 days ago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top 10 for Beginners -->
+    <section id="beginners" class="py-20 bg-dark-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-900/20 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-12">
+                <span class="text-brand-400 font-semibold text-sm uppercase tracking-wider">Getting Started</span>
+                <h2 class="font-display font-bold text-4xl mt-2 mb-4">Top 10 for Beginners</h2>
+                <p class="text-gray-400 max-w-2xl">New to anime? Start with these universally acclaimed series that showcase the best of what anime has to offer.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-effect rounded-2xl p-6 flex items-start space-x-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="text-4xl font-display font-bold text-brand-500/30 group-hover:text-brand-400 transition-colors">01</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-1 group-hover:text-brand-400 transition-colors">Death Note</h3>
+                        <p class="text-gray-400 text-sm mb-2">Psychological Thriller</p>
+                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                            <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Bangla Sub</span>
+                            <span>37 Episodes</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=100&h=150&fit=crop" class="w-16 h-24 object-cover rounded-lg opacity-60 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 flex items-start space-x-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="text-4xl font-display font-bold text-brand-500/30 group-hover:text-brand-400 transition-colors">02</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-1 group-hover:text-brand-400 transition-colors">Fullmetal Alchemist: Brotherhood</h3>
+                        <p class="text-gray-400 text-sm mb-2">Action, Adventure</p>
+                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                            <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Bangla Sub</span>
+                            <span>64 Episodes</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=100&h=150&fit=crop" class="w-16 h-24 object-cover rounded-lg opacity-60 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 flex items-start space-x-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="text-4xl font-display font-bold text-brand-500/30 group-hover:text-brand-400 transition-colors">03</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-1 group-hover:text-brand-400 transition-colors">Steins;Gate</h3>
+                        <p class="text-gray-400 text-sm mb-2">Sci-Fi, Thriller</p>
+                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                            <span class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Eng Sub</span>
+                            <span>24 Episodes</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1607604276583-eef5a0b81fbb?w=100&h=150&fit=crop" class="w-16 h-24 object-cover rounded-lg opacity-60 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 flex items-start space-x-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="text-4xl font-display font-bold text-brand-500/30 group-hover:text-brand-400 transition-colors">04</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-1 group-hover:text-brand-400 transition-colors">One Punch Man</h3>
+                        <p class="text-gray-400 text-sm mb-2">Action, Comedy</p>
+                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                            <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Bangla Sub</span>
+                            <span>24 Episodes</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1613376023733-0a73315d9b06?w=100&h=150&fit=crop" class="w-16 h-24 object-cover rounded-lg opacity-60 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 flex items-start space-x-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="text-4xl font-display font-bold text-brand-500/30 group-hover:text-brand-400 transition-colors">05</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-1 group-hover:text-brand-400 transition-colors">My Hero Academia</h3>
+                        <p class="text-gray-400 text-sm mb-2">Action, Superhero</p>
+                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                            <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Bangla Sub</span>
+                            <span>138+ Episodes</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1560972550-aba3456b5564?w=100&h=150&fit=crop" class="w-16 h-24 object-cover rounded-lg opacity-60 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 flex items-start space-x-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="text-4xl font-display font-bold text-brand-500/30 group-hover:text-brand-400 transition-colors">06</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-1 group-hover:text-brand-400 transition-colors">Attack on Titan</h3>
+                        <p class="text-gray-400 text-sm mb-2">Action, Dark Fantasy</p>
+                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                            <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Bangla Sub</span>
+                            <span>94 Episodes</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=100&h=150&fit=crop" class="w-16 h-24 object-cover rounded-lg opacity-60 group-hover:opacity-100 transition-opacity">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Updates -->
+    <section id="blog" class="py-20 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display font-bold text-4xl mb-2">Anime News</h2>
+                    <p class="text-gray-400">Latest updates from the anime world</p>
+                </div>
+                <button class="text-brand-400 hover:text-brand-300 font-medium">View All News</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="group cursor-pointer">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=600&h=340&fit=crop" alt="News" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full">NEWS</div>
+                    </div>
+                    <div class="text-gray-400 text-sm mb-2">March 3, 2026</div>
+                    <h3 class="font-bold text-xl mb-2 group-hover:text-brand-400 transition-colors">Demon Slayer Season 4 Release Date Confirmed</h3>
+                    <p class="text-gray-400 text-sm line-clamp-2">Ufotable has officially announced the release date for the highly anticipated Hashira Training Arc...</p>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&h=340&fit=crop" alt="News" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">REVIEW</div>
+                    </div>
+                    <div class="text-gray-400 text-sm mb-2">March 2, 2026</div>
+                    <h3 class="font-bold text-xl mb-2 group-hover:text-brand-400 transition-colors">Solo Leveling Anime Review: Worth the Hype?</h3>
+                    <p class="text-gray-400 text-sm line-clamp-2">A-1 Pictures delivers a stunning adaptation of the popular webtoon, but does it live up to expectations?</p>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <div class="relative aspect-video rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1607604276583-eef5a0b81fbb?w=600&h=340&fit=crop" alt="News" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">GUIDE</div>
+                    </div>
+                    <div class="text-gray-400 text-sm mb-2">March 1, 2026</div>
+                    <h3 class="font-bold text-xl mb-2 group-hover:text-brand-400 transition-colors">Top 10 Isekai Anime for Beginners</h3>
+                    <p class="text-gray-400 text-sm line-clamp-2">New to the isekai genre? Here are the best series to start your journey into another world...</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-dark-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-400 text-2xl">
+                        <i class="fas fa-closed-captioning"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Bangla Subtitles</h3>
+                    <p class="text-gray-400 text-sm">Curated content with quality Bengali translations</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-400 text-2xl">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Mobile Optimized</h3>
+                    <p class="text-gray-400 text-sm">Watch seamlessly on any device, anywhere</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-400 text-2xl">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Fast Loading</h3>
+                    <p class="text-gray-400 text-sm">Optimized CDN for buffer-free streaming</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-400 text-2xl">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Legal Sources</h3>
+                    <p class="text-gray-400 text-sm">Only official and licensed content</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-950 border-t border-white/5 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-play text-white text-sm"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl">AniVerse BD</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-sm">Bangladesh's premier anime streaming platform. We aggregate legally available anime content with a focus on Bangla subtitles and beginner-friendly curation.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-600 transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-600 transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-600 transition-all">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-600 transition-all">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">DMCA Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for weekly anime updates and new releases.</p>
+                    <form class="space-y-3" onsubmit="event.preventDefault(); alert('Thanks for subscribing!');">
+                        <input type="email" placeholder="Enter your email" class="w-full bg-dark-800 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand-500">
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-lg font-medium text-sm transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2026 AniVerse BD. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Made with <i class="fas fa-heart text-red-500 mx-1"></i> for Bangladeshi anime fans</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleLoginModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="glass-effect rounded-2xl p-8 border border-white/10 relative">
+                <button onclick="toggleLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                
+                <div class="text-center mb-8">
+                    <h2 class="font-display font-bold text-2xl mb-2">Welcome Back</h2>
+                    <p class="text-gray-400 text-sm">Sign in to access your watchlist</p>
+                </div>
+
+                <form class="space-y-4" onsubmit="event.preventDefault(); handleLogin();">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                        <input type="email" class="w-full bg-dark-800 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-500 transition-colors" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                        <input type="password" class="w-full bg-dark-800 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-500 transition-colors" placeholder="••••••••">
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <label class="flex items-center text-gray-400">
+                            <input type="checkbox" class="mr-2 rounded bg-dark-800 border-white/10"> Remember me
+                        </label>
+                        <a href="#" class="text-brand-400 hover:text-brand-300">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-lg font-semibold transition-all transform hover:scale-[1.02]">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-sm text-gray-400">
+                    Don't have an account? <a href="#" class="text-brand-400 hover:text-brand-300 font-medium">Sign up</a>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-white/10">
+                    <div class="text-center text-sm text-gray-500 mb-4">Or continue with</div>
+                    <div class="flex space-x-4">
+                        <button class="flex-1 bg-dark-800 hover:bg-dark-700 border border-white/10 py-2 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                            <i class="fab fa-google text-red-500"></i>
+                            <span class="text-sm">Google</span>
+                        </button>
+                        <button class="flex-1 bg-dark-800 hover:bg-dark-700 border border-white/10 py-2 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                            <i class="fab fa-facebook text-blue-500"></i>
+                            <span class="text-sm">Facebook</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anime Detail Modal (Simplified) -->
+    <div id="animeDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeAnimeDetail()"></div>
+        <div class="relative min-h-screen md:min-h-0 md:absolute md:top-10 md:left-1/2 md:transform md:-translate-x-1/2 md:w-full md:max-w-4xl md:pb-10">
+            <div class="glass-effect md:rounded-2xl border border-white/10 overflow-hidden">
+                <!-- Hero Image -->
+                <div class="relative h-64 md:h-96">
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1200&h=600&fit=crop" class="w-full h-full object-cover" id="detailImage">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent"></div>
+                    <button onclick="closeAnimeDetail()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center text-white hover:bg-black/70 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div class="flex items-end space-x-4">
+                            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=200&h=300&fit=crop" class="w-32 h-48 object-cover rounded-lg shadow-2xl hidden md:block" id="detailPoster">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded">TV Series</span>
+                                    <span class="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded">Ongoing</span>
+                                    <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded"><i class="fas fa-star mr-1"></i>4.9</span>
+                                </div>
+                                <h2 class="font-display font-bold text-4xl mb-2" id="detailTitle">Demon Slayer</h2>
+                                <p class="text-gray-300 mb-4" id="detailGenre">Action, Supernatural, Historical</p>
+                                <div class="flex space-x-3">
+                                    <button class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-3 rounded-full font-semibold flex items-center space-x-2 transition-all">
+                                        <i class="fas fa-play"></i>
+                                        <span>Watch Episode 1</span>
+                                    </button>
+                                    <button class="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full font-semibold flex items-center space-x-2 transition-all backdrop-blur-sm">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Add to List</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-8">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="md:col-span-2 space-y-6">
+                            <div>
+                                <h3 class="font-bold text-xl mb-3">Synopsis</h3>
+                                <p class="text-gray-300 leading-relaxed" id="detailSynopsis">
+                                    Tanjiro Kamado is a kind-hearted and intelligent boy who lives with his family in the mountains. He has become his family's sole source of income after the passing of his father, making trips to the nearby village to sell charcoal. Everything changes when he returns home one day to discover his family slaughtered by a demon. His sister Nezuko is the sole survivor, but she has been transformed into a demon herself.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h3 class="font-bold text-xl mb-4">Episodes</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-4 p-4 bg-dark-800/50 rounded-xl hover:bg-dark-800 transition-colors cursor-pointer group">
+                                        <div class="relative w-40 aspect-video rounded-lg overflow-hidden flex-shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=300&h=170&fit=crop" class="w-full h-full object-cover">
+                                            <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <i class="fas fa-play text-white"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="text-brand-400 text-sm font-medium mb-1">Episode 1</div>
+                                            <h4 class="font-semibold mb-1">Cruelty</h4>
+                                            <p class="text-gray-500 text-sm">23 min • Bangla Sub Available</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4 p-4 bg-dark-800/50 rounded-xl hover:bg-dark-800 transition-colors cursor-pointer group">
+                                        <div class="relative w-40 aspect-video rounded-lg overflow-hidden flex-shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=300&h=170&fit=crop" class="w-full h-full object-cover">
+                                            <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <i class="fas fa-play text-white"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="text-brand-400 text-sm font-medium mb-1">Episode 2</div>
+                                            <h4 class="font-semibold mb-1">Trainer Sakonji Urokodaki</h4>
+                                            <p class="text-gray-500 text-sm">23 min • Bangla Sub Available</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center space-x-4 p-4 bg-dark-800/50 rounded-xl hover:bg-dark-800 transition-colors cursor-pointer group opacity-50">
+                                        <div class="relative w-40 aspect-video rounded-lg overflow-hidden flex-shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=300&h=170&fit=crop" class="w-full h-full object-cover">
+                                            <div class="absolute inset-0 flex items-center justify-center bg-black/60">
+                                                <i class="fas fa-lock text-white"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="text-brand-400 text-sm font-medium mb-1">Episode 3</div>
+                                            <h4 class="font-semibold mb-1">Sabito and Makomo</h4>
+                                            <p class="text-gray-500 text-sm">Releases in 2 days</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="glass-effect p-6 rounded-xl">
+                                <h4 class="font-bold mb-4">Information</h4>
+                                <ul class="space-y-3 text-sm">
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-400">Type</span>
+                                        <span>TV Series</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-400">Status</span>
+                                        <span class="text-green-400">Ongoing</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-400">Episodes</span>
+                                        <span>26</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-400">Aired</span>
+                                        <span>Apr 2019</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-400">Studio</span>
+                                        <span>ufotable</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-400">Source</span>
+                                        <span>Manga</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass-effect p-6 rounded-xl">
+                                <h4 class="font-bold mb-4">Tags</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-dark-800 px-3 py-1 rounded-full text-xs text-gray-300">Shounen</span>
+                                    <span class="bg-dark-800 px-3 py-1 rounded-full text-xs text-gray-300">Demons</span>
+                                    <span class="bg-dark-800 px-3 py-1 rounded-full text-xs text-gray-300">Historical</span>
+                                    <span class="bg-dark-800 px-3 py-1 rounded-full text-xs text-gray-300">Super Power</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Login Modal
+        function toggleLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function handleLogin() {
+            alert('Login functionality would connect to backend authentication');
+            toggleLoginModal();
+        }
+
+        // Anime Detail Modal
+        function openAnimeDetail(animeId) {
+            const modal = document.getElementById('animeDetailModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // In a real app, this would fetch anime details based on ID
+            console.log('Opening anime:', animeId);
+        }
+
+        function closeAnimeDetail() {
+            const modal = document.getElementById('animeDetailModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Genre Filtering
+        document.querySelectorAll('.genre-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.genre-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-brand-600', 'text-white');
+                    b.classList.add('bg-dark-700', 'text-gray-400');
+                });
+                this.classList.remove('bg-dark-700', 'text-gray-400');
+                this.classList.add('active', 'bg-brand-600', 'text-white');
+
+                // Filter logic
+                const genre = this.dataset.genre;
+                const cards = document.querySelectorAll('.anime-card');
+                
+                cards.forEach(card => {
+                    if (genre === 'all' || card.dataset.genre === genre) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Search Functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.anime-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Horizontal Scroll for Ongoing
+        function scrollOngoing(direction) {
+            const container = document.getElementById('ongoingScroll');
+            const scrollAmount = 400;
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('bg-dark-900/90');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-dark-900/90');
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.anime-card, article').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
